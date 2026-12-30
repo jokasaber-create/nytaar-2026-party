@@ -1,8 +1,23 @@
 # 🎉 MIDNAT 2026 — Nytårsshowet
 
-Et festligt Jackbox-stil partygame til nytårsaften med **storskærm (TV/laptop) + mobiler på samme Wi-Fi**. Ingen drukregler, intet frækt — designet til ca. **1 times samlet spilletid**, også når mange i gruppen ikke kender hinanden så godt!
+Et festligt Jackbox-stil partygame til nytårsaften med **storskærm (TV/laptop) + mobiler**. Ingen drukregler, intet frækt — designet til ca. **1 times samlet spilletid**, også når mange i gruppen ikke kender hinanden så godt!
 
-## Sådan starter I
+## 🌐 Spil direkte online (anbefalet)
+
+Åbn bare denne side — virker på både **Wi-Fi og 4G/5G**, uden installation:
+
+**👉 https://nytaar-2026-party.athlete-overview.workers.dev**
+
+1. **Vært (TV/laptop):** Tryk **📺 Opret nyt spil (Storskærm / TV)** — det opretter et privat rum (`/host?room=XXXX`) med en unik 4-tegns rumkode.
+2. **Gæster (mobil):** Scan **QR-koden** på storskærmen, eller gå ind på siden og tryk **📱 Deltag i et spil** og indtast den 4-tegns rumkode.
+3. **Vil du teste alene først?** Klik **🤖 Tilføj testspillere** i lobbyen for at prøve alle 6 spil igennem med bots — og fjern dem igen med ét klik før festen.
+4. **Egne spørgsmål i rummet:** Klik **✏️ Rediger egne minder** i lobbyen for at gemme jeres egne minder og påstande i det valgte rum.
+
+> **Vil du selv deploye opdateringer?** Kør `npm run deploy` (bygger Worker + Durable Object bundle og deployer til Cloudflare Workers via `cf`).
+
+---
+
+## 💻 Kør lokalt (offline / samme Wi-Fi)
 
 1. Dobbeltklik på **`START_SPIL.bat`** (eller kør `node server.js` i mappen).
 2. Et sort terminalvindue starter serveren, og **storskærmen åbner automatisk** på `http://localhost:3000/host`.
@@ -10,9 +25,7 @@ Et festligt Jackbox-stil partygame til nytårsaften med **storskærm (TV/laptop)
 4. Hvis I har flere netværksadresser (fx Ethernet/Wi-Fi/VPN), kan værten vælge den rigtige Wi-Fi-adresse i dropdown-menuen under QR-koden.
 5. Vælg **Hurtig (~30m)**, **Normal (~1t)** eller **Lang (~75m)**, og tryk **Start Nytårsshowet!** — eller vælg et enkelt spil direkte.
 
-> **Vil du teste alene først?** Klik på **🤖 Tilføj testspillere** i lobbyen. Så kobler 6 automatiske testspillere sig på, så du kan prøve alle 6 spil igennem uden mobiler — og fjerne dem igen med ét klik før festen starter.
-
-> **Tip om Windows Firewall:** Første gang serveren starter, spørger Windows måske om adgang. Sæt flueben ved **Private netværk** og klik **Tillad adgang**, så mobilerne kan få forbindelse.
+> **Tip om Windows Firewall:** Første gang serveren starter lokalt, spørger Windows måske om adgang. Sæt flueben ved **Private netværk** og klik **Tillad adgang**, så mobilerne kan få forbindelse.
 
 ## Tilføj jeres egne minder & spørgsmål
 

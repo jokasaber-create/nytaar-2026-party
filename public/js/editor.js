@@ -40,9 +40,16 @@
     toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2600);
   }
 
+  const roomCode = (new URLSearchParams(window.location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  const apiUrl = roomCode ? `/api/custom-content?room=${encodeURIComponent(roomCode)}` : '/api/custom-content';
+  if (roomCode) {
+    const backLink = document.querySelector('a[href="/host"]');
+    if (backLink) backLink.href = `/host?room=${encodeURIComponent(roomCode)}`;
+  }
+
   async function loadData() {
     try {
-      const res = await fetch('/api/custom-content');
+      const res = await fetch(apiUrl);
       data = await res.json();
       chkPrioritize.checked = data.prioritizeCustom !== false;
       renderTabs();
@@ -55,7 +62,7 @@
   async function saveData(quiet = false) {
     data.prioritizeCustom = chkPrioritize.checked;
     try {
-      const res = await fetch('/api/custom-content', {
+      const res = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data)

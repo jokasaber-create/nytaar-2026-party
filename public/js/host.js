@@ -1,7 +1,28 @@
 (function () {
   'use strict';
 
-  const socket = io();
+  const isOnlineMode = typeof window.io !== 'function';
+  const ROOM_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function genRoomCode() {
+    let code = '';
+    for (let i = 0; i < 4; i += 1) {
+      code += ROOM_ALPHABET[Math.floor(Math.random() * ROOM_ALPHABET.length)];
+    }
+    return code;
+  }
+
+  let roomCode = '';
+  if (isOnlineMode) {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    roomCode = fromUrl || sessionStorage.getItem('nytaar2026_hostRoom') || genRoomCode();
+    sessionStorage.setItem('nytaar2026_hostRoom', roomCode);
+    if (fromUrl !== roomCode) {
+      window.history.replaceState(null, '', `/host?room=${encodeURIComponent(roomCode)}`);
+    }
+  }
+
+  const socket = window.createPartySocket(roomCode);
   const stage = document.getElementById('host-stage');
   const hud = document.getElementById('host-hud');
   const hudTitle = document.getElementById('hud-game-title');
@@ -46,11 +67,15 @@
 
   async function fetchNetworkAndQr(overrideUrl) {
     try {
-      if (!networkData) {
-        const res = await fetch('/api/network');
-        networkData = await res.json();
+      if (isOnlineMode) {
+        selectedUrl = `${window.location.origin}/play?room=${encodeURIComponent(roomCode)}`;
+      } else {
+        if (!networkData) {
+          const res = await fetch('/api/network');
+          networkData = await res.json();
+        }
+        selectedUrl = overrideUrl || selectedUrl || networkData.preferredUrl;
       }
-      selectedUrl = overrideUrl || selectedUrl || networkData.preferredUrl;
       const qrRes = await fetch(`/api/qr?url=${encodeURIComponent(selectedUrl)}`);
       const qrJson = await qrRes.json();
       qrDataUrl = qrJson.dataUrl || '';
@@ -280,7 +305,8 @@
           <div>
             <div class="brand-eyebrow">Nytårsaften Special</div>
             <h1 class="brand-logo gradient-title">MIDNAT 2026</h1>
-            <div style="color:var(--text-muted);font-weight:700;margin-top:4px;">Scan med mobilen på samme Wi-Fi</div>
+            <div style="color:var(--text-muted);font-weight:700;margin-top:4px;">${isOnlineMode ? 'Scan med mobilen (Wi-Fi eller 4G/5G)' : 'Scan med mobilen på samme Wi-Fi'}</div>
+            ${isOnlineMode ? `<div style="margin-top:8px;"><span class="badge badge-gold" style="font-size:1.15rem;padding:6px 16px;letter-spacing:0.14em;">RUM: ${escapeHtml(roomCode)}</span></div>` : ''}
           </div>
 
           <div class="qr-frame">
@@ -289,9 +315,10 @@
 
           <div style="width:100%;">
             <div class="join-url">${escapeHtml(selectedUrl || 'Indlæser adresse…')}</div>
-            ${networkData && networkData.addresses.length > 1 ? `<select id="ip-select" class="ip-select">${ipOptions}</select>` : ''}
+            ${isOnlineMode ? `<div style="margin-top:6px;display:flex;justify-content:center;"><button id="btn-copy-link" class="btn btn-cyan btn-sm">📋 Kopiér link</button></div>` : ''}
+            ${!isOnlineMode && networkData && networkData.addresses.length > 1 ? `<select id="ip-select" class="ip-select">${ipOptions}</select>` : ''}
             <div style="margin-top:10px;display:flex;justify-content:center;">
-              <a href="/editor" target="_blank" class="btn btn-ghost btn-sm">✏️ Rediger egne minder (${customTotal})</a>
+              <a href="${isOnlineMode ? `/editor?room=${encodeURIComponent(roomCode)}` : '/editor'}" target="_blank" class="btn btn-ghost btn-sm">✏️ Rediger egne minder (${customTotal})</a>
             </div>
           </div>
         </section>
@@ -365,6 +392,18 @@
     const ipSelect = document.getElementById('ip-select');
     if (ipSelect) {
       ipSelect.addEventListener('change', (e) => fetchNetworkAndQr(e.target.value));
+    }
+
+    const btnCopyLink = document.getElementById('btn-copy-link');
+    if (btnCopyLink) {
+      btnCopyLink.addEventListener('click', () => {
+        if (navigator.clipboard && selectedUrl) {
+          navigator.clipboard.writeText(selectedUrl).then(
+            () => showToast('Link kopieret! Send det til dine venner.'),
+            () => showToast('Kunne ikke kopiere linket automatisk.')
+          );
+        }
+      });
     }
 
     document.getElementById('btn-bots').addEventListener('click', () => {

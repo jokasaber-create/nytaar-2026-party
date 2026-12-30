@@ -1,7 +1,11 @@
 (function () {
   'use strict';
 
-  const STORAGE_KEY_ID = 'nytaar2026_playerId';
+  const isOnlineMode = typeof window.io !== 'function';
+  const params = new URLSearchParams(window.location.search);
+  const roomCode = (params.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+
+  const STORAGE_KEY_ID = `nytaar2026_playerId_${roomCode || 'local'}`;
   const STORAGE_KEY_NAME = 'nytaar2026_playerName';
   const STORAGE_KEY_AVATAR = 'nytaar2026_playerAvatar';
 
@@ -12,8 +16,34 @@
     '🚀', '⭐', '🎩', '🍕'
   ];
 
-  const socket = io();
   const stage = document.getElementById('play-stage');
+  if (isOnlineMode && !roomCode) {
+    stage.innerHTML = `
+      <div class="glass-card glass-card-gold play-card fade-up" style="margin-top:24px;">
+        <div style="text-align:center;">
+          <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--gold);font-weight:800;">MIDNAT 2026</div>
+          <h1 class="gradient-title" style="font-size:2rem;font-weight:900;margin-top:4px;">Indtast rumkode</h1>
+          <p class="play-subtitle">Koden står på storskærmen under QR-koden.</p>
+        </div>
+        <input id="enter-room" class="text-input" type="text" maxlength="6" placeholder="Fx A7KP" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.18em;font-weight:900;text-align:center;" />
+        <button id="btn-enter-room" class="btn btn-gold btn-lg" style="width:100%;">Hop ind i spillet!</button>
+      </div>
+    `;
+    const roomInput = document.getElementById('enter-room');
+    const go = () => {
+      const code = roomInput.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      if (code.length < 2) {
+        roomInput.focus();
+        return;
+      }
+      window.location.href = `/play?room=${encodeURIComponent(code)}`;
+    };
+    document.getElementById('btn-enter-room').addEventListener('click', go);
+    roomInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    return;
+  }
+
+  const socket = window.createPartySocket(roomCode);
   const topbar = document.getElementById('play-topbar');
   const meAvatar = document.getElementById('me-avatar');
   const meName = document.getElementById('me-name');

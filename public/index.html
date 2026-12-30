@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIDNAT 2026 — Nytårsshowet</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/play.css" />
+</head>
+<body>
+  <canvas id="fireworks-canvas" style="opacity:0.65;"></canvas>
+
+  <main class="play-shell app-layer" style="max-width:640px;justify-content:center;gap:18px;">
+    <section class="glass-card glass-card-gold play-card fade-up" style="text-align:center;padding:28px 24px;gap:18px;">
+      <div>
+        <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.2em;color:var(--gold);font-weight:800;">Nytårsaften Special</div>
+        <h1 class="gradient-title" style="font-size:clamp(2.2rem,6vw,3.1rem);font-weight:900;margin-top:4px;">MIDNAT 2026</h1>
+        <p class="play-subtitle" style="margin-top:6px;">
+          6 skarpe partygames til storskærm + mobiler. Virker på både <strong>Wi-Fi og 4G/5G</strong> — ingen installation!
+        </p>
+      </div>
+
+      <div style="display:grid;gap:12px;">
+        <button id="btn-create-room" class="btn btn-gold btn-lg" style="width:100%;">
+          📺 Opret nyt spil (Storskærm / TV)
+        </button>
+
+        <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;">
+          <div style="font-weight:800;font-size:0.95rem;">📱 Deltag i et spil (Mobil)</div>
+          <div style="display:flex;gap:8px;">
+            <input id="room-input" class="text-input" type="text" maxlength="6" placeholder="RUMKODE (fx A7KP)" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.18em;font-weight:900;text-align:center;" />
+            <button id="btn-join-room" class="btn btn-cyan" style="white-space:nowrap;">Hop ind!</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:0.82rem;color:var(--text-muted);margin-top:4px;">
+        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:9px 6px;">⚖️<br><strong>Hot Takes</strong></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:9px 6px;">👀<br><strong>Hvem?</strong></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:9px 6px;">📰<br><strong>Sandt/Falsk</strong></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:9px 6px;">📅<br><strong>Tidslinje</strong></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:9px 6px;">📊<br><strong>Tættest på</strong></div>
+        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:9px 6px;">🎭<br><strong>Bluff</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/fireworks.js"></script>
+  <script>
+    (function () {
+      const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      function randomCode() {
+        let code = '';
+        for (let i = 0; i < 4; i += 1) {
+          code += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+        }
+        return code;
+      }
+
+      document.getElementById('btn-create-room').addEventListener('click', () => {
+        const code = randomCode();
+        window.location.href = `/host?room=${encodeURIComponent(code)}`;
+      });
+
+      const input = document.getElementById('room-input');
+      const goJoin = () => {
+        const code = input.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+        if (code.length < 2) {
+          input.focus();
+          return;
+        }
+        window.location.href = `/play?room=${encodeURIComponent(code)}`;
+      };
+
+      document.getElementById('btn-join-room').addEventListener('click', goJoin);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') goJoin();
+      });
+    })();
+  </script>
+</body>
+</html>

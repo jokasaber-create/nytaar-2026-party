@@ -1,7 +1,5 @@
 'use strict';
 
-const crypto = require('crypto');
-
 const GAME_META = {
   hottakes: {
     id: 'hottakes',
@@ -114,7 +112,10 @@ function shuffle(arr) {
 }
 
 function uid(prefix = 'id') {
-  return `${prefix}_${crypto.randomBytes(4).toString('hex')}`;
+  const bytes = new Uint8Array(4);
+  globalThis.crypto.getRandomValues(bytes);
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${prefix}_${hex}`;
 }
 
 function freshStats() {
