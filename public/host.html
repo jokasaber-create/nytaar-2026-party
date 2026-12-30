@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIDNAT 2026 — Nytårsshowet (Storskærm)</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/host.css" />
+</head>
+<body>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <div class="host-shell app-layer">
+    <header id="host-hud" class="host-hud hidden">
+      <div class="hud-left">
+        <span id="hud-game-title" class="hud-title gradient-title">MIDNAT 2026</span>
+        <span id="hud-round-badge" class="badge badge-gold"></span>
+        <span id="hud-mode-badge" class="badge badge-cyan hidden"></span>
+      </div>
+
+      <div id="hud-timer-wrap" class="hud-timer-wrap hidden">
+        <div class="hud-timer-track">
+          <div id="hud-timer-fill" class="hud-timer-fill"></div>
+        </div>
+        <div id="hud-timer-num" class="hud-timer-num">20s</div>
+      </div>
+
+      <div class="hud-right">
+        <span id="hud-answered" class="badge badge-green hidden">0/0</span>
+        <button id="btn-mute" class="btn btn-ghost btn-sm" title="Lyd til/fra">🔊</button>
+        <button id="btn-skip-next" class="btn btn-gold btn-sm">Næste</button>
+        <button id="btn-home" class="btn btn-ghost btn-sm" title="Tilbage til lobby">🏠 Lobby</button>
+      </div>
+    </header>
+
+    <main id="host-stage" class="host-stage"></main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/sfx.js"></script>
+  <script src="/js/fireworks.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+body {
+  min-height: 100svh;
+  padding: 0;
+  margin: 0;
+}
+
+.play-shell {
+  min-height: 100svh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 14px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.play-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(12, 18, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.play-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  min-width: 0;
+}
+
+.play-me-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.play-score-pill {
+  background: rgba(245, 200, 76, 0.18);
+  color: var(--gold-bright);
+  border: 1px solid rgba(245, 200, 76, 0.45);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.play-card {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.play-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.play-subtitle {
+  font-size: 0.98rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.text-input, .text-area {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 14px 15px;
+  font-size: 1.05rem;
+  color: var(--text);
+  outline: none;
+}
+
+.text-input:focus, .text-area:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245, 200, 76, 0.2);
+}
+
+.text-area {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Avatar Grid */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.avatar-btn {
+  min-height: 58px;
+  font-size: 1.9rem;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.avatar-btn.selected {
+  border-color: var(--gold);
+  background: rgba(245, 200, 76, 0.22);
+  transform: scale(1.06);
+}
+
+/* Quiz Buttons */
+.play-quiz-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.play-quiz-btn {
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  text-align: left;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.play-quiz-btn:active {
+  transform: scale(0.98);
+}
+
+.play-quiz-letter {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Player Vote Grid (Who in room) */
+.target-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.target-btn {
+  min-height: 70px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  cursor: pointer;
+}
+
+.target-btn:active {
+  transform: scale(0.97);
+  border-color: var(--gold);
+}
+
+.target-btn .t-av {
+  font-size: 1.7rem;
+}
+
+/* Timeline Survival Mobile */
+.tl-event-prompt {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(245, 200, 76, 0.16), rgba(56, 232, 255, 0.12));
+  border: 2px solid rgba(245, 200, 76, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tl-vertical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tl-insert-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px dashed rgba(56, 232, 255, 0.65);
+  background: rgba(56, 232, 255, 0.12);
+  color: #a9f4ff;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.tl-insert-btn:active:not(:disabled) {
+  transform: scale(0.98);
+  background: rgba(56, 232, 255, 0.25);
+  border-color: var(--gold);
+}
+
+.tl-insert-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tl-placed-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tl-placed-date {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--gold-bright);
+}
+
+.tl-placed-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+/* Bluff Ballot */
+.ballot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ballot-btn {
+  width: 100%;
+  min-height: 62px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  text-align: left;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.ballot-btn:disabled {
+  opacity: 0.45;
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+/* Feedback Banner */
+.feedback-box {
+  padding: 18px;
+  border-radius: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.feedback-box.win {
+  background: rgba(59, 232, 152, 0.16);
+  border: 2px solid rgba(59, 232, 152, 0.55);
+}
+
+.feedback-box.lose {
+  background: rgba(255, 93, 108, 0.14);
+  border: 2px solid rgba(255, 93, 108, 0.45);
+}
+
+.feedback-box.neutral {
+  background: rgba(245, 200, 76, 0.14);
+  border: 2px solid rgba(245, 200, 76, 0.45);
+}
+
+.big-emoji {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.waiting-pulse {
+  display: inline-block;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.72; }
+}
+
+.play-timer-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.play-timer-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--gold), var(--magenta));
+  transition: width 0.2s linear;
+}
+
+/* Hot Takes Mobile */
+.ht-stance-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ht-stance-btn {
+  min-height: 62px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 1.05rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.ht-stance-btn.agree.selected {
+  border-color: var(--green);
+  background: rgba(59, 232, 152, 0.24);
+  color: #c7ffe4;
+  transform: scale(1.02);
+}
+
+.ht-stance-btn.disagree.selected {
+  border-color: var(--magenta);
+  background: rgba(255, 77, 141, 0.24);
+  color: #ffd0e2;
+  transform: scale(1.02);
+}
+
+.ht-count-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.ht-count-btn {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  font-weight: 900;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.ht-count-btn.selected {
+  border-color: var(--gold);
+  background: rgba(245, 200, 76, 0.25);
+  color: var(--gold-bright);
+}
+
+/* True/False Mobile */
+.tf-btn-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tf-btn {
+  min-height: 76px;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  font-size: 1.2rem;
+  font-weight: 900;
+  cursor: pointer;
+  color: #fff;
+}
+
+.tf-btn.tf-true {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.tf-btn.tf-false {
+  background: linear-gradient(135deg, #be123c, #e11d48);
+}
+
+.tf-btn:active {
+  transform: scale(0.98);
+}

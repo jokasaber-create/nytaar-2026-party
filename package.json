@@ -1,0 +1,18 @@
+{
+  "name": "nytaar-2026-party",
+  "version": "1.0.0",
+  "description": "MIDNAT 2026: Nytårsshowet — Jackbox-stil partygame til storskærm og mobiler",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

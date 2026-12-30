@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIDNAT 2026 — Rediger egne minder & spørgsmål</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/editor.css" />
+</head>
+<body>
+  <div class="editor-shell app-layer">
+    <header class="editor-header">
+      <div>
+        <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--gold);font-weight:800;">MIDNAT 2026</div>
+        <h1 class="gradient-title" style="font-size:2rem;font-weight:900;">Egne minder & interne spørgsmål</h1>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="/host" class="btn btn-ghost">← Tilbage til TV-lobby</a>
+        <button id="btn-save-all" class="btn btn-gold">💾 Gem ændringer</button>
+      </div>
+    </header>
+
+    <label class="switch-row">
+      <input id="chk-prioritize" type="checkbox" checked style="width:18px;height:18px;accent-color:var(--gold);" />
+      <span>Prioritér vores egne minder og spørgsmål først i spillet (anbefalet!)</span>
+    </label>
+
+    <nav id="tabs-row" class="tabs-row"></nav>
+
+    <main id="editor-panel" class="glass-card editor-panel"></main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/js/editor.js"></script>
+</body>
+</html>
